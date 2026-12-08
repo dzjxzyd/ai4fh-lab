@@ -228,10 +228,24 @@ function PageNews({ t, lang }) {
         <div className="container">
           <SectionHeader eyebrow={t("news.eyebrow")} title={t("news.title")} lead={t("news.lead")} />
 
-          <div style={{ marginTop: 20, display: "grid", gap: 28, alignItems: "stretch" }} className="news-featured news-images">
-            <a className="placeholder-img" href={featured.image} target="_blank" rel="noopener" style={{ display: "block", aspectRatio: featured.imageAspectRatio || "16 / 10", minHeight: 320, minWidth: 0, background: featured.imageBackground }}>
+          <div style={{ marginTop: 20, display: "grid", gap: 28, alignItems: "stretch" }} className={`news-featured news-images${featured.photos?.length ? " news-featured-multiple" : ""}`}>
+            {featured.photos?.length ? (
+              <div className="news-photo-pair">
+                {featured.photos.map((photo) => (
+                  <figure key={photo.image} style={{ margin: 0, minWidth: 0 }}>
+                    <a className="placeholder-img" href={photo.image} target="_blank" rel="noopener" style={{ display: "block", aspectRatio: "3 / 4", background: "#101818" }}>
+                      <img src={photo.image} alt={photo.label[lang] || photo.label.en} style={{ width: "100%", height: "100%", objectFit: "contain", borderRadius: 6 }} />
+                    </a>
+                    <figcaption style={{ paddingTop: 16 }}>
+                      <div style={{ fontFamily: "var(--font-display)", fontSize: 20, marginBottom: 8 }}>{photo.label[lang] || photo.label.en}</div>
+                      <div style={{ color: "var(--ink-3)", lineHeight: 1.55 }}>{photo.title}</div>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            ) : <a className="placeholder-img" href={featured.image} target="_blank" rel="noopener" style={{ display: "block", aspectRatio: featured.imageAspectRatio || "16 / 10", minHeight: 320, minWidth: 0, background: featured.imageBackground }}>
               <img src={featured.image} alt={featured.headline?.[lang] || featured.headline?.en || ""} style={{ width: "100%", height: "100%", objectFit: featured.imageFit || "cover", borderRadius: 6 }} onError={(e) => e.target.style.display = 'none'} />
-            </a>
+            </a>}
             <div className="card" style={{ display: "flex", flexDirection: "column", justifyContent: "center", minWidth: 0 }}>
               <div className="eyebrow" style={{ marginBottom: 12 }}>{t("news.featured")}</div>
               <h3 className="display" style={{ fontSize: 34, marginBottom: 14 }}>{featured.date}</h3>
