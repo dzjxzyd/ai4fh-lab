@@ -218,6 +218,24 @@ function PagePublications({ t }) {
   );
 }
 
+function NewsPhotos({ photos, lang }) {
+  return (
+    <div className="news-photo-pair">
+      {photos.map((photo) => (
+        <figure key={photo.image} style={{ margin: 0, minWidth: 0 }}>
+          <a className="placeholder-img" href={photo.image} target="_blank" rel="noopener" style={{ display: "block", aspectRatio: photo.aspectRatio || "3 / 4", background: "#101818" }}>
+            <img src={photo.image} alt={photo.label[lang] || photo.label.en} style={{ width: "100%", height: "100%", objectFit: "contain", borderRadius: 6 }} />
+          </a>
+          <figcaption style={{ paddingTop: 16 }}>
+            <div style={{ fontFamily: "var(--font-display)", fontSize: 20, marginBottom: 8 }}>{photo.label[lang] || photo.label.en}</div>
+            {photo.title && <div style={{ color: "var(--ink-3)", lineHeight: 1.55 }}>{photo.title}</div>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 function PageNews({ t, lang }) {
   const featured = window.NEWS.find((item) => item.image) || window.NEWS[0];
   const featuredIndex = window.NEWS.indexOf(featured);
@@ -230,19 +248,7 @@ function PageNews({ t, lang }) {
 
           <div style={{ marginTop: 20, display: "grid", gap: 28, alignItems: "stretch" }} className={`news-featured news-images${featured.photos?.length ? " news-featured-multiple" : ""}`}>
             {featured.photos?.length ? (
-              <div className="news-photo-pair">
-                {featured.photos.map((photo) => (
-                  <figure key={photo.image} style={{ margin: 0, minWidth: 0 }}>
-                    <a className="placeholder-img" href={photo.image} target="_blank" rel="noopener" style={{ display: "block", aspectRatio: "3 / 4", background: "#101818" }}>
-                      <img src={photo.image} alt={photo.label[lang] || photo.label.en} style={{ width: "100%", height: "100%", objectFit: "contain", borderRadius: 6 }} />
-                    </a>
-                    <figcaption style={{ paddingTop: 16 }}>
-                      <div style={{ fontFamily: "var(--font-display)", fontSize: 20, marginBottom: 8 }}>{photo.label[lang] || photo.label.en}</div>
-                      <div style={{ color: "var(--ink-3)", lineHeight: 1.55 }}>{photo.title}</div>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
+              <NewsPhotos photos={featured.photos} lang={lang} />
             ) : <a className="placeholder-img" href={featured.image} target="_blank" rel="noopener" style={{ display: "block", aspectRatio: featured.imageAspectRatio || "16 / 10", minHeight: 320, minWidth: 0, background: featured.imageBackground }}>
               <img src={featured.image} alt={featured.headline?.[lang] || featured.headline?.en || ""} style={{ width: "100%", height: "100%", objectFit: featured.imageFit || "cover", borderRadius: 6 }} onError={(e) => e.target.style.display = 'none'} />
             </a>}
@@ -261,6 +267,11 @@ function PageNews({ t, lang }) {
               <div key={i} style={{ display: "grid", gridTemplateColumns: "140px 1fr", gap: 32, padding: "28px 0", borderTop: i === 0 ? "1px solid var(--rule)" : "1px solid var(--rule-soft)" }}>
                 <div style={{ fontFamily: "var(--font-mono)", fontSize: 13, color: "var(--ink-3)" }}>{n.date}</div>
                 <div style={{ fontSize: 17, color: "var(--ink-2)", lineHeight: 1.6 }}>{t(`newsItems.${i}`)}</div>
+                {i !== featuredIndex && n.photos?.length > 0 && (
+                  <div style={{ gridColumn: "1 / -1", minWidth: 0 }}>
+                    <NewsPhotos photos={n.photos} lang={lang} />
+                  </div>
+                )}
               </div>
             ))}
             <div style={{ borderTop: "1px solid var(--rule-soft)" }} />
