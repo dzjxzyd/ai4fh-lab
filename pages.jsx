@@ -267,11 +267,6 @@ function PageNews({ t, lang }) {
               <div key={i} style={{ display: "grid", gridTemplateColumns: "140px 1fr", gap: 32, padding: "28px 0", borderTop: i === 0 ? "1px solid var(--rule)" : "1px solid var(--rule-soft)" }}>
                 <div style={{ fontFamily: "var(--font-mono)", fontSize: 13, color: "var(--ink-3)" }}>{n.date}</div>
                 <div style={{ fontSize: 17, color: "var(--ink-2)", lineHeight: 1.6 }}>{t(`newsItems.${i}`)}</div>
-                {i !== featuredIndex && n.photos?.length > 0 && (
-                  <div style={{ gridColumn: "1 / -1", minWidth: 0 }}>
-                    <NewsPhotos photos={n.photos} lang={lang} />
-                  </div>
-                )}
               </div>
             ))}
             <div style={{ borderTop: "1px solid var(--rule-soft)" }} />

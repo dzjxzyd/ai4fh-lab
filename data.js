@@ -338,6 +338,8 @@ window.getLatestNews = function (lang = "en") {
 window.NEWS_GALLERY = [
   { date: "Dec 8, 2026", image: "images/ifh-showcase-2026-qidong-xue-poster.jpg", imageFit: "contain", imageBackground: "#101818" },
   { date: "Dec 8, 2026", image: "images/ifh-showcase-2026-dongyang-xu-oral.jpg", imageFit: "contain", imageBackground: "#101818" },
+  { date: "Dec 1, 2026", image: "images/ntua-2026-chemical-engineering.jpg", imageFit: "contain", imageBackground: "#101818" },
+  { date: "Dec 1, 2026", image: "images/ntua-2026-ai-workshop.jpg", imageFit: "contain", imageBackground: "#101818" },
   {"date": "Nov 12, 2026", "image": "images/effost-2026-pepbert-poster.jpg", "imageFit": "contain", "imageBackground": "#101818"},
   { date: "Oct 11, 2026", image: "images/logos/AI4FH_white_on_black.svg", imageFit: "contain", imageBackground: "#000", downloads: [{ label: "SVG", href: "images/logos/AI4FH_white_on_black.svg" }, { label: "PNG", href: "images/logos/AI4FH_white_on_black.png" }] },
   { date: "Oct 11, 2026", image: "images/logos/AI4FH_wordmark.svg", imageFit: "contain", imageBackground: "#fff", downloads: [{ label: "SVG", href: "images/logos/AI4FH_wordmark.svg" }, { label: "PNG", href: "images/logos/AI4FH_wordmark_transparent.png" }] },
@@ -530,6 +532,8 @@ window.I18N = {
     galleryItems: [
       { title: "Qidong Xue · Poster presentation", caption: "Qidong presented “Machine Learning Applications in Food-Derived Bioactive Peptide Discovery and Identification” at the UCD Institute of Food and Health Annual Research Showcase." },
       { title: "Dongyang Xu · Oral presentation", caption: "Dongyang presented “A browser automation-based full-text mining method for literature database construction and a curated database of food protein functionality” at the UCD Institute of Food and Health Annual Research Showcase." },
+      { title: "School of Chemical Engineering · NTUA", caption: "A moment from Zhenjiao Du’s Erasmus+ supported visit to the National Technical University of Athens (NTUA), Greece." },
+      { title: "Zhenjiao Du · AI applications workshop", caption: "Zhenjiao Du delivering an AI applications lecture and workshop at NTUA’s School of Chemical Engineering, with support from Erasmus+." },
       { title: "PepBERT at EFFoST 2026", caption: "Our PepBERT poster on display at EFFoST 2026, presenting lightweight language models for bioactive peptide representation." },
       { title: "Our new logo · White on black", caption: "The AI4FH wordmark in white on a black background. Download the original files below." },
       { title: "Our new logo · Transparent wordmark", caption: "The AI4FH wordmark in black on a transparent background, shown here on white. Download the original files below." },
@@ -717,6 +721,8 @@ window.I18N = {
     galleryItems: [
       { title: "Qidong Xue · 海报展示", caption: "Qidong 在 UCD 食品与健康研究所年度研究展示会上展示海报“Machine Learning Applications in Food-Derived Bioactive Peptide Discovery and Identification”，介绍机器学习在食源性生物活性肽发现与鉴定中的应用。" },
       { title: "Dongyang Xu · 口头报告", caption: "Dongyang 在 UCD 食品与健康研究所年度研究展示会上作口头报告“A browser automation-based full-text mining method for literature database construction and a curated database of food protein functionality”，介绍基于浏览器自动化的文献全文挖掘与食品蛋白功能性数据库构建。" },
+      { title: "NTUA 化学工程学院", caption: "在 Erasmus+ 项目支持下，Zhenjiao Du 访问希腊雅典国立技术大学（NTUA）期间的记录。" },
+      { title: "Zhenjiao Du · AI 应用工作坊", caption: "Zhenjiao Du 在 Erasmus+ 项目支持下，于 NTUA 化学工程学院开展 AI 应用讲座与工作坊。" },
       { title: "EFFoST 2026 · PepBERT 海报", caption: "AI4FH 在 EFFoST 2026 展示 PepBERT：用于生物活性肽表示的轻量语言模型。" },
       { title: "新 logo · 黑底白字", caption: "黑色背景上的白色 AI4FH 标识。可在下方下载原文件。" },
       { title: "新 logo · 透明底黑字", caption: "透明背景的黑色 AI4FH 标识，此处使用白色背景展示。可在下方下载原文件。" },
