@@ -316,6 +316,7 @@ window.PUBLICATIONS = [
 
 // Keep News newest first. Short bilingual headlines also appear in the homepage Latest strip.
 window.NEWS = [
+  {"date": "Dec 9, 2026", "headline": {"en": "AI Interdisciplinary Application Workshop with Ye Tian’s group", "zh": "与 Ye Tian 团队举办 AI 跨学科应用工作坊"}, "body": "AI4FH Lab and Ye Tian’s group held an AI Interdisciplinary Application Workshop, exchanging ideas on AI applications across disciplines. After the workshop, both groups enjoyed dinner together at Global Cuisine.", "image": "images/ye-tian-ai-workshop-global-cuisine.jpg", "imageFit": "contain", "imageAspectRatio": "4 / 3", "imageBackground": "#101818"},
   { date: "Dec 8, 2026", headline: { en: "Qidong & Dongyang at the IFH Research Showcase", zh: "Qidong 与 Dongyang 参加 IFH 年度研究展示会" }, body: "Qidong Xue and Dongyang Xu represented AI4FH Lab at the UCD Institute of Food and Health Annual Research Showcase. Qidong presented a poster titled “Machine Learning Applications in Food-Derived Bioactive Peptide Discovery and Identification”. Dongyang delivered an oral presentation titled “A browser automation-based full-text mining method for literature database construction and a curated database of food protein functionality”.", image: "images/ifh-showcase-2026-qidong-xue-poster.jpg", photos: [
     { image: "images/ifh-showcase-2026-qidong-xue-poster.jpg", label: { en: "Qidong Xue · Poster presentation", zh: "Qidong Xue · 海报展示" }, title: "Machine Learning Applications in Food-Derived Bioactive Peptide Discovery and Identification" },
     { image: "images/ifh-showcase-2026-dongyang-xu-oral.jpg", label: { en: "Dongyang Xu · Oral presentation", zh: "Dongyang Xu · 口头报告" }, title: "A browser automation-based full-text mining method for literature database construction and a curated database of food protein functionality" },
@@ -336,6 +337,7 @@ window.getLatestNews = function (lang = "en") {
 };
 
 window.NEWS_GALLERY = [
+  {"date": "Dec 9, 2026", "image": "images/ye-tian-ai-workshop-global-cuisine.jpg", "imageFit": "contain", "imageBackground": "#101818"},
   { date: "Dec 8, 2026", image: "images/ifh-showcase-2026-qidong-xue-poster.jpg", imageFit: "contain", imageBackground: "#101818" },
   { date: "Dec 8, 2026", image: "images/ifh-showcase-2026-dongyang-xu-oral.jpg", imageFit: "contain", imageBackground: "#101818" },
   { date: "Dec 1, 2026", image: "images/ntua-2026-chemical-engineering.jpg", imageFit: "contain", imageBackground: "#101818" },
@@ -521,6 +523,7 @@ window.I18N = {
       "Comprehensive evaluation and comparison of machine learning methods for QSAR modeling of antioxidant tripeptides.",
     ],
     newsItems: [
+      "AI4FH Lab and Ye Tian’s group held an AI Interdisciplinary Application Workshop, exchanging ideas on AI applications across disciplines. After the workshop, both groups enjoyed dinner together at Global Cuisine.",
       "Qidong Xue and Dongyang Xu represented AI4FH Lab at the UCD Institute of Food and Health Annual Research Showcase. Qidong presented a poster titled “Machine Learning Applications in Food-Derived Bioactive Peptide Discovery and Identification”. Dongyang delivered an oral presentation titled “A browser automation-based full-text mining method for literature database construction and a curated database of food protein functionality”.",
       "With support from Erasmus+, Zhenjiao Du visited the School of Chemical Engineering at the National Technical University of Athens (NTUA), Greece, where he delivered a lecture and an AI applications workshop.",
       "AI4FH Lab presented “PepBERT: Lightweight language models for bioactive peptide representation” at EFFoST 2026. Our poster introduces compact, peptide-focused language models for efficient bioactive peptide representation and prediction. The photo captures the PepBERT poster on display at the conference.",
@@ -530,6 +533,7 @@ window.I18N = {
       "AI4FH Lab is established at UCD. We are open for PhD, MSc, and postdoc inquiries.",
     ],
     galleryItems: [
+      {"title": "Dinner with Ye Tian’s group · Global Cuisine", "caption": "AI4FH Lab and Ye Tian’s group enjoying dinner at Global Cuisine after their AI Interdisciplinary Application Workshop."},
       { title: "Qidong Xue · Poster presentation", caption: "Qidong presented “Machine Learning Applications in Food-Derived Bioactive Peptide Discovery and Identification” at the UCD Institute of Food and Health Annual Research Showcase." },
       { title: "Dongyang Xu · Oral presentation", caption: "Dongyang presented “A browser automation-based full-text mining method for literature database construction and a curated database of food protein functionality” at the UCD Institute of Food and Health Annual Research Showcase." },
       { title: "School of Chemical Engineering · NTUA", caption: "A moment from Zhenjiao Du’s Erasmus+ supported visit to the National Technical University of Athens (NTUA), Greece." },
@@ -710,6 +714,7 @@ window.I18N = {
       "对抗氧化三肽 QSAR 建模中的多种机器学习方法进行系统评估和比较。",
     ],
     newsItems: [
+      "AI4FH 实验室与 Ye Tian 团队共同举办了 AI Interdisciplinary Application Workshop（AI 跨学科应用工作坊），交流 AI 在不同学科中的应用。工作坊结束后，两个团队一起在 Global Cuisine 共进晚餐。",
       "Qidong Xue 与 Dongyang Xu 代表 AI4FH 实验室参加了 UCD 食品与健康研究所年度研究展示会（Annual Research Showcase）。Qidong 展示了题为“Machine Learning Applications in Food-Derived Bioactive Peptide Discovery and Identification”的海报，介绍机器学习在食源性生物活性肽发现与鉴定中的应用。Dongyang 作了题为“A browser automation-based full-text mining method for literature database construction and a curated database of food protein functionality”的口头报告，介绍基于浏览器自动化的文献全文挖掘方法、文献数据库构建及食品蛋白功能性数据库。",
       "在 Erasmus+ 项目的支持下，Zhenjiao Du 访问了希腊雅典国立技术大学（NTUA）化学工程学院，并开展了 AI 应用讲座与工作坊。",
       "AI4FH 实验室在 EFFoST 2026 展示了海报“PepBERT: Lightweight language models for bioactive peptide representation”。这项工作开发了面向肽序列的轻量语言模型，支持高效的生物活性肽表示与预测。照片记录了 PepBERT 海报在会议现场的展示。",
@@ -719,6 +724,7 @@ window.I18N = {
       "AI4FH 实验室在 UCD 成立。我们开放 PhD、MSc 和博士后咨询。",
     ],
     galleryItems: [
+      {"title": "与 Ye Tian 团队聚餐 · Global Cuisine", "caption": "AI 跨学科应用工作坊结束后，AI4FH 实验室与 Ye Tian 团队在 Global Cuisine 共进晚餐。"},
       { title: "Qidong Xue · 海报展示", caption: "Qidong 在 UCD 食品与健康研究所年度研究展示会上展示海报“Machine Learning Applications in Food-Derived Bioactive Peptide Discovery and Identification”，介绍机器学习在食源性生物活性肽发现与鉴定中的应用。" },
       { title: "Dongyang Xu · 口头报告", caption: "Dongyang 在 UCD 食品与健康研究所年度研究展示会上作口头报告“A browser automation-based full-text mining method for literature database construction and a curated database of food protein functionality”，介绍基于浏览器自动化的文献全文挖掘与食品蛋白功能性数据库构建。" },
       { title: "NTUA 化学工程学院", caption: "在 Erasmus+ 项目支持下，Zhenjiao Du 访问希腊雅典国立技术大学（NTUA）期间的记录。" },
