@@ -40,7 +40,7 @@ function PageResearch({ onNavigate, t }) {
             {window.PROJECTS.map((p, i) => (
               <a key={p.name} href={p.href} className="card" style={{ display: "block" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
-                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--ink-3)", letterSpacing: "0.04em", textTransform: "uppercase" }}>{p.kind}</div>
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--ink-3)", letterSpacing: "0.04em", textTransform: "uppercase" }}>{t(`projectKinds.${p.kind}`)}</div>
                   <span style={{ color: "var(--ink-3)" }}>↗</span>
                 </div>
                 <div style={{ fontSize: 22, fontFamily: "var(--font-display)", marginBottom: 10 }}>{p.name}</div>

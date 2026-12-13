@@ -132,7 +132,7 @@ function PageHome({ onNavigate, t, lang }) {
           </aside>}
           <div className="hero-metrics">
             <div className="mono hero-status"><span className="live-dot" />{t("home.labIndex")}</div>
-            <div className="hero-stat"><strong>7+</strong><span dangerouslySetInnerHTML={{ __html: t("home.statModels") }} /></div>
+            <div className="hero-stat"><strong>{window.PROJECTS.length}+</strong><span>{t("home.statModels")}</span></div>
             <div className="hero-stat"><strong>20+</strong><span dangerouslySetInnerHTML={{ __html: t("home.statPublished") }} /></div>
             <div className="hero-stat"><strong>{window.LAB.founded}</strong><span>{t("home.statEstablished")}</span></div>
           </div>
@@ -184,7 +184,7 @@ function PageHome({ onNavigate, t, lang }) {
                   <div style={{ fontSize: 24, fontFamily: "var(--font-display)" }}>{p.name}</div>
                 </div>
                 <div className="mono" style={{ marginBottom: 12, color: "var(--accent-deep)", display: "flex", alignItems: "center", gap: 10 }}>
-                  <span>{p.kind}</span>
+                  <span>{t(`projectKinds.${p.kind}`)}</span>
                   {p.webserver && (
                     <span style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "2px 8px", borderRadius: 999, background: "var(--accent-soft)", color: "var(--accent-deep)", fontSize: 10, letterSpacing: "0.06em" }}>
                       <span style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--accent-deep)" }}></span>

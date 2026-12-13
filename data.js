@@ -160,6 +160,13 @@ window.PEOPLE = [
 
 window.PROJECTS = [
   {
+    name: "Protein Database of Functionality (PDF)",
+    body: "Search 1.93 million values for 17 functional properties of food proteins by protein source, treatment or test method. Trace each result back to its original paper.",
+    href: "https://dzjxzyd.github.io/Protein-Database_Functionality/",
+    kind: "Database",
+    webserver: true,
+  },
+  {
     name: "PepBERT",
     body: "Lightweight pretrained language model for peptide representation. Small enough to fine-tune on a single GPU; strong on bioactivity benchmarks.",
     href: "https://doi.org/10.1016/j.fufo.2026.100999",
@@ -402,7 +409,7 @@ window.I18N = {
       readResearch: "Read our research",
       joinLab: "Join the lab →",
       labIndex: "// LAB INDEX · LIVE",
-      statModels: "Open-source models &amp; servers",
+      statModels: "Models, databases & webservers",
       statPublished: "Predictive models published",
       statEstablished: "Established",
       research: "Research",
@@ -522,15 +529,8 @@ window.I18N = {
       { title: "AI for Science", body: "Applying LLMs and deep learning across food chemistry, nutritional science, and biochemistry." },
       { title: "Agri-Valorization", body: "Converting agricultural waste into high-value functional ingredients through AI-optimized processes." },
     ],
-    projects: [
-      "Lightweight pretrained language model for peptide representation. Small enough to fine-tune on a single GPU; strong on bioactivity benchmarks.",
-      "Enzyme–substrate pair prediction by fusing ESM-2 protein embeddings with MoLFormer substrate embeddings through specifically designed projection heads and a contrastive learning architecture.",
-      "A universal deep-learning architecture for binary classification across many bioactive peptide tasks, with a public webserver and PyTorch / Keras builds.",
-      "Protein language-model-based predictor for screening peptides with high antihypertensive (ACE-inhibitory) activity.",
-      "Protein language-model-based predictors for allergenic proteins and peptides — a screening tool for food allergy risk.",
-      "Computer-aided framework for predicting, screening, and designing antioxidative dipeptides — applied to sorghum proteins.",
-      "Comprehensive evaluation and comparison of machine learning methods for QSAR modeling of antioxidant tripeptides.",
-    ],
+    projectKinds: { Model: "Model", Database: "Database" },
+    projects: window.PROJECTS.map(item => item.body),
     newsItems: window.NEWS.map(item => item.body),
     galleryItems: [
       { title: "Protein Database of Functionality (PDF)", caption: "The database homepage shows how to search by protein source, treatment and functional property." },
@@ -585,7 +585,7 @@ window.I18N = {
       readResearch: "查看研究方向",
       joinLab: "加入实验室 →",
       labIndex: "// 实验室索引 · 实时",
-      statModels: "开源模型与服务器",
+      statModels: "模型、数据库与 Web 服务",
       statPublished: "已发表预测模型",
       statEstablished: "成立时间",
       research: "研究",
@@ -705,7 +705,9 @@ window.I18N = {
       { title: "AI for Science", body: "将 LLM 和深度学习应用于食品化学、营养科学和生物化学。" },
       { title: "农业副产物高值化", body: "通过 AI 优化流程，将农业废弃物转化为高价值功能性配料。" },
     ],
+    projectKinds: { Model: "模型", Database: "数据库" },
     projects: [
+      "可按蛋白来源、处理方式或测试方法检索约 193 万条数据，涵盖 17 项食品蛋白功能特性。每条结果均可追溯至原始论文。",
       "轻量级肽表示预训练语言模型，可在单 GPU 上微调，并在生物活性预测基准中表现稳健。",
       "融合 ESM-2 蛋白嵌入与 MoLFormer 底物嵌入，通过专门设计的投影头和对比学习架构预测酶-底物配对。",
       "面向多种生物活性肽二分类任务的通用深度学习架构，提供公共 Web 服务以及 PyTorch / Keras 实现。",
