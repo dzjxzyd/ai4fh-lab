@@ -33,23 +33,48 @@ const PILLAR_ICONS = {
 
 };
 
-function useCountUp(target, duration = 1400) {
-  const [value, setValue] = React.useState(0);
+function RollingStat({ value, start = 0 }) {
+  const match = String(value).match(/^(\D*)(\d+)(.*)$/);
+  if (!match) return <strong>{value}</strong>;
+  const [, prefix, digits, suffix] = match;
+  const steps = Array.from({ length: Number(digits) - start }, (_, i) => start + i);
+
+  return (
+    <strong>{prefix}<span className="stat-window">
+      <span className="stat-roll" style={{ "--offset": `${steps.length * 100}%` }}>
+        <span aria-hidden="true" data-steps={steps.join("\n")} />{digits}
+      </span>
+    </span>{suffix}</strong>
+  );
+}
+
+function HomeMetrics({ t }) {
+  const metrics = React.useRef(null);
+  const [visible, setVisible] = React.useState(false);
 
   React.useEffect(() => {
-    const start = performance.now();
-    let frame;
-    const tick = (time) => {
-      const progress = Math.min(1, (time - start) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setValue(Math.round(target * eased));
-      if (progress < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [target, duration]);
+    if (!window.IntersectionObserver) {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisible(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.4 });
+    observer.observe(metrics.current);
+    return () => observer.disconnect();
+  }, []);
 
-  return value;
+  return (
+    <div ref={metrics} className={`hero-metrics${visible ? " is-visible" : ""}`}>
+      <div className="mono hero-status"><span className="live-dot" />{t("home.labIndex")}</div>
+      <div className="hero-stat"><RollingStat value={`${window.PROJECTS.length}+`} /><span>{t("home.statModels")}</span></div>
+      <div className="hero-stat"><RollingStat value="20+" /><span dangerouslySetInnerHTML={{ __html: t("home.statPublished") }} /></div>
+      <div className="hero-stat"><RollingStat value={window.LAB.founded} start={2000} /><span>{t("home.statEstablished")}</span></div>
+    </div>
+  );
 }
 
 // Remember completed phrases across in-app navigation; a fresh page load plays once.
@@ -130,12 +155,7 @@ function PageHome({ onNavigate, t, lang }) {
             </div>
             <a className="hero-latest-link" href="#news" onClick={(event) => { event.preventDefault(); onNavigate("news"); }}>{t("home.spotlight.button")} <span aria-hidden="true">↗</span></a>
           </aside>}
-          <div className="hero-metrics">
-            <div className="mono hero-status"><span className="live-dot" />{t("home.labIndex")}</div>
-            <div className="hero-stat"><strong>{window.PROJECTS.length}+</strong><span>{t("home.statModels")}</span></div>
-            <div className="hero-stat"><strong>20+</strong><span dangerouslySetInnerHTML={{ __html: t("home.statPublished") }} /></div>
-            <div className="hero-stat"><strong>{window.LAB.founded}</strong><span>{t("home.statEstablished")}</span></div>
-          </div>
+          <HomeMetrics t={t} />
         </div>
       </section>
 
@@ -255,29 +275,6 @@ function PageHome({ onNavigate, t, lang }) {
           </div>
         </div>
       </section>
-    </div>);
-
-}
-
-function Stat({ k, v }) {
-  const match = String(v).match(/^(\d+)(.*)$/);
-  const number = match ? parseInt(match[1], 10) : null;
-  const suffix = match ? match[2] : "";
-  const count = useCountUp(number || 0, 1400);
-
-  return (
-    <div style={{
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "baseline",
-      padding: "18px 0",
-      borderTop: "1px solid var(--rule-soft)",
-      gap: 16
-    }}>
-      <span className="mono" style={{ textTransform: "none", letterSpacing: "0.02em", fontSize: 17, lineHeight: 1.35, color: "var(--ink-2)" }} dangerouslySetInnerHTML={{ __html: k }} />
-      <span className="display" style={{ fontSize: 34, color: "var(--accent)", textShadow: "0 0 16px var(--accent-glow)" }}>
-        {number !== null ? `${count}${suffix}` : v}
-      </span>
     </div>);
 
 }
