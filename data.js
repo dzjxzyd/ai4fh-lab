@@ -316,6 +316,14 @@ window.PUBLICATIONS = [
 
 // Keep News newest first. Short bilingual headlines also appear in the homepage Latest strip.
 window.NEWS = [
+  {
+    date: "Dec 13, 2026",
+    headline: { en: "Protein Database of Functionality (PDF)", zh: "食品蛋白功能特性数据库（PDF）" },
+    body: "AI4FH Lab’s Protein Database of Functionality (PDF) brings together 1.93 million values from 49,978 papers, covering 17 functional properties of food proteins. Researchers can look up the solubility of soybean proteins after ultrasound treatment, for example, and check the sample composition, test method and original paper for each result.",
+    url: "https://dzjxzyd.github.io/Protein-Database_Functionality/",
+    linkLabel: { en: "Explore the database", zh: "访问数据库" },
+    image: "images/protein-database-of-functionality.png", imageFit: "contain", imageAspectRatio: "1440 / 1024", imageBackground: "#eff3f6",
+  },
   {"date": "Dec 9, 2026", "headline": {"en": "AI Interdisciplinary Application Workshop with Ye Tian’s group", "zh": "与 Ye Tian 团队举办 AI 跨学科应用工作坊"}, "body": "AI4FH Lab and Ye Tian’s group held an AI Interdisciplinary Application Workshop, exchanging ideas on AI applications across disciplines. After the workshop, both groups enjoyed dinner together at Global Cuisine.", "image": "images/ye-tian-ai-workshop-global-cuisine.jpg", "imageFit": "contain", "imageAspectRatio": "4 / 3", "imageBackground": "#101818"},
   { date: "Dec 8, 2026", headline: { en: "Qidong & Dongyang at the IFH Research Showcase", zh: "Qidong 与 Dongyang 参加 IFH 年度研究展示会" }, body: "Qidong Xue and Dongyang Xu represented AI4FH Lab at the UCD Institute of Food and Health Annual Research Showcase. Qidong presented a poster titled “Machine Learning Applications in Food-Derived Bioactive Peptide Discovery and Identification”. Dongyang delivered an oral presentation titled “A browser automation-based full-text mining method for literature database construction and a curated database of food protein functionality”.", image: "images/ifh-showcase-2026-qidong-xue-poster.jpg", photos: [
     { image: "images/ifh-showcase-2026-qidong-xue-poster.jpg", label: { en: "Qidong Xue · Poster presentation", zh: "Qidong Xue · 海报展示" }, title: "Machine Learning Applications in Food-Derived Bioactive Peptide Discovery and Identification" },
@@ -337,6 +345,7 @@ window.getLatestNews = function (lang = "en") {
 };
 
 window.NEWS_GALLERY = [
+  { date: "Dec 13, 2026", image: "images/protein-database-of-functionality.png", imageFit: "contain", imageBackground: "#eff3f6" },
   {"date": "Dec 9, 2026", "image": "images/ye-tian-ai-workshop-global-cuisine.jpg", "imageFit": "contain", "imageBackground": "#101818"},
   { date: "Dec 8, 2026", image: "images/ifh-showcase-2026-qidong-xue-poster.jpg", imageFit: "contain", imageBackground: "#101818" },
   { date: "Dec 8, 2026", image: "images/ifh-showcase-2026-dongyang-xu-oral.jpg", imageFit: "contain", imageBackground: "#101818" },
@@ -522,17 +531,9 @@ window.I18N = {
       "Computer-aided framework for predicting, screening, and designing antioxidative dipeptides — applied to sorghum proteins.",
       "Comprehensive evaluation and comparison of machine learning methods for QSAR modeling of antioxidant tripeptides.",
     ],
-    newsItems: [
-      "AI4FH Lab and Ye Tian’s group held an AI Interdisciplinary Application Workshop, exchanging ideas on AI applications across disciplines. After the workshop, both groups enjoyed dinner together at Global Cuisine.",
-      "Qidong Xue and Dongyang Xu represented AI4FH Lab at the UCD Institute of Food and Health Annual Research Showcase. Qidong presented a poster titled “Machine Learning Applications in Food-Derived Bioactive Peptide Discovery and Identification”. Dongyang delivered an oral presentation titled “A browser automation-based full-text mining method for literature database construction and a curated database of food protein functionality”.",
-      "With support from Erasmus+, Zhenjiao Du visited the School of Chemical Engineering at the National Technical University of Athens (NTUA), Greece, where he delivered a lecture and an AI applications workshop.",
-      "AI4FH Lab presented “PepBERT: Lightweight language models for bioactive peptide representation” at EFFoST 2026. Our poster introduces compact, peptide-focused language models for efficient bioactive peptide representation and prediction. The photo captures the PepBERT poster on display at the conference.",
-      "AI4FH Lab has a new logo! Explore the white-on-black, transparent black, and transparent white wordmark versions below, with original SVG and PNG files available to download.",
-      "AI4FH Lab held an interdisciplinary AI workshop with Dr. Wanling Cai’s group at UCD, exchanging ideas on AI applications in bioactive compounds, biomanufacturing, and human–computer interaction. We rounded off the day with dinner at King Skewer.",
-      "Welcome Dongyang and Qidong to the AI4FH Lab.",
-      "AI4FH Lab is established at UCD. We are open for PhD, MSc, and postdoc inquiries.",
-    ],
+    newsItems: window.NEWS.map(item => item.body),
     galleryItems: [
+      { title: "Protein Database of Functionality (PDF)", caption: "The database homepage shows how to search by protein source, treatment and functional property." },
       {"title": "Dinner with Ye Tian’s group · Global Cuisine", "caption": "AI4FH Lab and Ye Tian’s group enjoying dinner at Global Cuisine after their AI Interdisciplinary Application Workshop."},
       { title: "Qidong Xue · Poster presentation", caption: "Qidong presented “Machine Learning Applications in Food-Derived Bioactive Peptide Discovery and Identification” at the UCD Institute of Food and Health Annual Research Showcase." },
       { title: "Dongyang Xu · Oral presentation", caption: "Dongyang presented “A browser automation-based full-text mining method for literature database construction and a curated database of food protein functionality” at the UCD Institute of Food and Health Annual Research Showcase." },
@@ -714,6 +715,7 @@ window.I18N = {
       "对抗氧化三肽 QSAR 建模中的多种机器学习方法进行系统评估和比较。",
     ],
     newsItems: [
+      "AI4FH 实验室开发的食品蛋白功能特性数据库（Protein Database of Functionality，简称 PDF）汇集了 49,978 篇论文中的约 193 万条数据，涵盖 17 项功能特性。例如，研究者可以检索超声处理后大豆蛋白的溶解度，查看每条数据对应的样品组成和测试方法，并追溯原始论文。",
       "AI4FH 实验室与 Ye Tian 团队共同举办了 AI Interdisciplinary Application Workshop（AI 跨学科应用工作坊），交流 AI 在不同学科中的应用。工作坊结束后，两个团队一起在 Global Cuisine 共进晚餐。",
       "Qidong Xue 与 Dongyang Xu 代表 AI4FH 实验室参加了 UCD 食品与健康研究所年度研究展示会（Annual Research Showcase）。Qidong 展示了题为“Machine Learning Applications in Food-Derived Bioactive Peptide Discovery and Identification”的海报，介绍机器学习在食源性生物活性肽发现与鉴定中的应用。Dongyang 作了题为“A browser automation-based full-text mining method for literature database construction and a curated database of food protein functionality”的口头报告，介绍基于浏览器自动化的文献全文挖掘方法、文献数据库构建及食品蛋白功能性数据库。",
       "在 Erasmus+ 项目的支持下，Zhenjiao Du 访问了希腊雅典国立技术大学（NTUA）化学工程学院，并开展了 AI 应用讲座与工作坊。",
@@ -724,6 +726,7 @@ window.I18N = {
       "AI4FH 实验室在 UCD 成立。我们开放 PhD、MSc 和博士后咨询。",
     ],
     galleryItems: [
+      { title: "食品蛋白功能特性数据库（PDF）", caption: "数据库首页提供按蛋白来源、处理方式和功能特性检索数据的入口，并展示各类数据的收录情况。" },
       {"title": "与 Ye Tian 团队聚餐 · Global Cuisine", "caption": "AI 跨学科应用工作坊结束后，AI4FH 实验室与 Ye Tian 团队在 Global Cuisine 共进晚餐。"},
       { title: "Qidong Xue · 海报展示", caption: "Qidong 在 UCD 食品与健康研究所年度研究展示会上展示海报“Machine Learning Applications in Food-Derived Bioactive Peptide Discovery and Identification”，介绍机器学习在食源性生物活性肽发现与鉴定中的应用。" },
       { title: "Dongyang Xu · 口头报告", caption: "Dongyang 在 UCD 食品与健康研究所年度研究展示会上作口头报告“A browser automation-based full-text mining method for literature database construction and a curated database of food protein functionality”，介绍基于浏览器自动化的文献全文挖掘与食品蛋白功能性数据库构建。" },

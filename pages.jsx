@@ -236,6 +236,13 @@ function NewsPhotos({ photos, lang }) {
   );
 }
 
+function NewsLink({ item, lang }) {
+  if (!item.url) return null;
+  return <a className="link" href={item.url} target="_blank" rel="noopener" style={{ marginTop: 12, alignSelf: "flex-start" }}>
+    {item.linkLabel[lang] || item.linkLabel.en} ↗
+  </a>;
+}
+
 function PageNews({ t, lang }) {
   const featured = window.NEWS.find((item) => item.image) || window.NEWS[0];
   const featuredIndex = window.NEWS.indexOf(featured);
@@ -258,6 +265,7 @@ function PageNews({ t, lang }) {
               <p style={{ color: "var(--ink-2)", lineHeight: 1.6, fontSize: 17 }}>
                 {t(`newsItems.${featuredIndex}`)}
               </p>
+              <NewsLink item={featured} lang={lang} />
             </div>
           </div>
 
@@ -266,7 +274,10 @@ function PageNews({ t, lang }) {
             {window.NEWS.map((n, i) => (
               <div key={i} style={{ display: "grid", gridTemplateColumns: "140px 1fr", gap: 32, padding: "28px 0", borderTop: i === 0 ? "1px solid var(--rule)" : "1px solid var(--rule-soft)" }}>
                 <div style={{ fontFamily: "var(--font-mono)", fontSize: 13, color: "var(--ink-3)" }}>{n.date}</div>
-                <div style={{ fontSize: 17, color: "var(--ink-2)", lineHeight: 1.6 }}>{t(`newsItems.${i}`)}</div>
+                <div style={{ fontSize: 17, color: "var(--ink-2)", lineHeight: 1.6 }}>
+                  {t(`newsItems.${i}`)}
+                  {n.url && <div><NewsLink item={n} lang={lang} /></div>}
+                </div>
               </div>
             ))}
             <div style={{ borderTop: "1px solid var(--rule-soft)" }} />
