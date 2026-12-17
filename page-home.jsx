@@ -116,6 +116,24 @@ function Typewriter({ text, delay = 350, speed = 85 }) {
   );
 }
 
+function PreprintLink({ preprint, lang }) {
+  if (!preprint) return null;
+  return <a className="link preprint-link" href={preprint.href} target="_blank" rel="noopener">
+    {preprint.label[lang] || preprint.label.en} ↗
+  </a>;
+}
+
+function ProjectCard({ project, className, lang, target, children }) {
+  const link = { href: project.href, target, rel: "noopener" };
+  if (!project.preprint) return <a {...link} className={className}>{children}</a>;
+  return (
+    <article className={className}>
+      <a {...link} className="project-main">{children}</a>
+      <PreprintLink preprint={project.preprint} lang={lang} />
+    </article>
+  );
+}
+
 function PageHome({ onNavigate, t, lang }) {
   const latestNews = window.getLatestNews(lang);
   return (
@@ -197,7 +215,7 @@ function PageHome({ onNavigate, t, lang }) {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
             {window.PROJECTS.map((p, i) =>
-            <a key={p.name} href={p.href} target="_blank" rel="noopener" className="cell" style={{ display: "block", textDecoration: "none" }}>
+            <ProjectCard key={p.name} project={p} lang={lang} className="cell" target="_blank">
                 <div className="cell-tag">{String(i + 1).padStart(2, "0")}</div>
                 <div className="cell-num">↗</div>
                 <div style={{ marginTop: 56, display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, marginBottom: 10 }}>
@@ -213,7 +231,7 @@ function PageHome({ onNavigate, t, lang }) {
                   )}
                 </div>
                 <div style={{ color: "var(--ink-2)", fontSize: 14, lineHeight: 1.55 }}>{t(`projects.${i}`)}</div>
-              </a>
+              </ProjectCard>
             )}
           </div>
         </div>
@@ -279,4 +297,4 @@ function PageHome({ onNavigate, t, lang }) {
 
 }
 
-Object.assign(window, { PageHome });
+Object.assign(window, { PageHome, ProjectCard, PreprintLink });

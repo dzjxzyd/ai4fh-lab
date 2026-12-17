@@ -158,12 +158,18 @@ window.PEOPLE = [
   },
 ];
 
+const pdfPreprint = {
+  href: "https://chemrxiv.org/doi/full/10.26434/chemrxiv.15014197/v1",
+  label: { en: "ChemRxiv preprint", zh: "ChemRxiv 预印本" },
+};
+
 window.PROJECTS = [
   {
     name: "Protein Database of Functionality (PDF)",
     body: "Search 1.93 million values for 17 functional properties of food proteins by protein source, treatment or test method. Trace each result back to its original paper.",
     href: "https://dzjxzyd.github.io/Protein-Database_Functionality/",
     kind: "Database",
+    preprint: pdfPreprint,
     webserver: true,
   },
   {
@@ -215,6 +221,14 @@ window.PROJECTS = [
 ];
 
 window.PUBLICATIONS = [
+  {
+    year: "2026",
+    title: "Protein Database of Functionality (PDF): 1.9 million food protein functional property values mined from figures and text with large language models",
+    authors: "Xu D.-Y., Xue Q.-D., Du Z.",
+    venue: "ChemRxiv preprint, v1, 16 December 2026",
+    tags: ["Proteins", "AI", "Preprint"],
+    href: pdfPreprint.href,
+  },
   {
     year: "2026",
     title: "Linear scaling reveals low-dimensional structure in observable microbial dynamics",
@@ -508,9 +522,10 @@ window.PUBLICATIONS = [
 // Keep News newest first. Short bilingual headlines also appear in the homepage Latest strip.
 window.NEWS = [
   {
-    date: "Dec 13, 2026",
-    headline: { en: "Protein Database of Functionality (PDF)", zh: "食品蛋白功能特性数据库（PDF）" },
-    body: "AI4FH Lab’s Protein Database of Functionality (PDF) brings together 1.93 million values from 49,978 papers, covering 17 functional properties of food proteins. Researchers can look up the solubility of soybean proteins after ultrasound treatment, for example, and check the sample composition, test method and original paper for each result.",
+    date: "Dec 16, 2026",
+    headline: { en: "Protein Database of Functionality (PDF) preprint on ChemRxiv", zh: "食品蛋白功能特性数据库（PDF）预印本已在 ChemRxiv 上线" },
+    body: "Our ChemRxiv preprint describes how we built the Protein Database of Functionality (PDF) using large language models. We extracted 1.93 million values for 17 food protein properties from 49,978 papers. Figures accounted for 64% of the values. Researchers can trace each result back to its source and check the sample and test conditions.",
+    preprint: pdfPreprint,
     url: "https://dzjxzyd.github.io/Protein-Database_Functionality/",
     linkLabel: { en: "Explore the database", zh: "访问数据库" },
     image: "images/protein-database-of-functionality.png", imageFit: "contain", imageAspectRatio: "1440 / 1024", imageBackground: "#eff3f6",
@@ -649,7 +664,7 @@ window.I18N = {
     publications: {
       eyebrow: "Publications",
       title: "Publications",
-      lead: "Journal articles and book chapters, listed by year.",
+      lead: "Journal articles, book chapters and preprints, listed by year.",
       viewScholar: "View on Google Scholar ↗",
     },
     news: {
@@ -825,7 +840,7 @@ window.I18N = {
     publications: {
       eyebrow: "论文",
       title: "论文",
-      lead: "按年份倒序列出期刊文章与书籍章节。",
+      lead: "按年份倒序列出期刊文章、书籍章节和预印本。",
       viewScholar: "在 Google Scholar 查看 ↗",
     },
     news: {
@@ -901,7 +916,7 @@ window.I18N = {
       "对抗氧化三肽 QSAR 建模中的多种机器学习方法进行系统评估和比较。",
     ],
     newsItems: [
-      "AI4FH 实验室开发的食品蛋白功能特性数据库（Protein Database of Functionality，简称 PDF）汇集了 49,978 篇论文中的约 193 万条数据，涵盖 17 项功能特性。例如，研究者可以检索超声处理后大豆蛋白的溶解度，查看每条数据对应的样品组成和测试方法，并追溯原始论文。",
+      "我们在 ChemRxiv 发布了预印本，介绍如何利用大语言模型构建食品蛋白功能特性数据库（PDF）。团队从 49,978 篇论文中提取了约 193 万条数据，涵盖 17 项食品蛋白功能特性，其中 64% 的数据来自图表。研究者可以追溯每条数据的原始文献，查看样品信息和测试条件。",
       "AI4FH 实验室与 Ye Tian 团队共同举办了 AI Interdisciplinary Application Workshop（AI 跨学科应用工作坊），交流 AI 在不同学科中的应用。工作坊结束后，两个团队一起在 Global Cuisine 共进晚餐。",
       "Qidong Xue 与 Dongyang Xu 代表 AI4FH 实验室参加了 UCD 食品与健康研究所年度研究展示会（Annual Research Showcase）。Qidong 展示了题为“Machine Learning Applications in Food-Derived Bioactive Peptide Discovery and Identification”的海报，介绍机器学习在食源性生物活性肽发现与鉴定中的应用。Dongyang 作了题为“A browser automation-based full-text mining method for literature database construction and a curated database of food protein functionality”的口头报告，介绍基于浏览器自动化的文献全文挖掘方法、文献数据库构建及食品蛋白功能性数据库。",
       "在 Erasmus+ 项目的支持下，Zhenjiao Du 访问了希腊雅典国立技术大学（NTUA）化学工程学院，并开展了 AI 应用讲座与工作坊。",

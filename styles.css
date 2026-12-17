@@ -118,6 +118,12 @@ a.link {
   transition: border-color 0.2s, color 0.2s;
 }
 a.link:hover { border-color: var(--accent); color: var(--accent-deep); }
+.news-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; }
+.project-main { display: block; }
+.card > .project-main, .cell > .project-main { position: static; }
+.project-main::after { content: ""; position: absolute; inset: 0; }
+.project-main + .preprint-link { display: inline-block; margin-top: 16px; font-size: 14px; }
+.preprint-link { color: var(--accent-deep); }
 
 button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 

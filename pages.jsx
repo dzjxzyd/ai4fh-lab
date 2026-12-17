@@ -1,6 +1,6 @@
 /* AI4FH Lab — Pages: Research, People, Publications, News, Join, Collab */
 
-function PageResearch({ onNavigate, t }) {
+function PageResearch({ onNavigate, t, lang }) {
   return (
     <div className="page">
       <section className="page-section">
@@ -38,14 +38,14 @@ function PageResearch({ onNavigate, t }) {
           <h2 className="display" style={{ fontSize: "clamp(28px, 3.6vw, 40px)", marginBottom: 36 }}>{t("research.modelsTitle")}</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16 }}>
             {window.PROJECTS.map((p, i) => (
-              <a key={p.name} href={p.href} className="card" style={{ display: "block" }}>
+              <ProjectCard key={p.name} project={p} lang={lang} className="card">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
                   <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--ink-3)", letterSpacing: "0.04em", textTransform: "uppercase" }}>{t(`projectKinds.${p.kind}`)}</div>
                   <span style={{ color: "var(--ink-3)" }}>↗</span>
                 </div>
                 <div style={{ fontSize: 22, fontFamily: "var(--font-display)", marginBottom: 10 }}>{p.name}</div>
                 <div style={{ color: "var(--ink-2)", fontSize: 14, lineHeight: 1.6 }}>{t(`projects.${i}`)}</div>
-              </a>
+              </ProjectCard>
             ))}
           </div>
         </div>
@@ -238,9 +238,12 @@ function NewsPhotos({ photos, lang }) {
 
 function NewsLink({ item, lang }) {
   if (!item.url) return null;
-  return <a className="link" href={item.url} target="_blank" rel="noopener" style={{ marginTop: 12, alignSelf: "flex-start" }}>
-    {item.linkLabel[lang] || item.linkLabel.en} ↗
-  </a>;
+  return <div className="news-links">
+    <a className="link" href={item.url} target="_blank" rel="noopener">
+      {item.linkLabel[lang] || item.linkLabel.en} ↗
+    </a>
+    <PreprintLink preprint={item.preprint} lang={lang} />
+  </div>;
 }
 
 function PageNews({ t, lang }) {
@@ -276,7 +279,7 @@ function PageNews({ t, lang }) {
                 <div style={{ fontFamily: "var(--font-mono)", fontSize: 13, color: "var(--ink-3)" }}>{n.date}</div>
                 <div style={{ fontSize: 17, color: "var(--ink-2)", lineHeight: 1.6 }}>
                   {t(`newsItems.${i}`)}
-                  {n.url && <div><NewsLink item={n} lang={lang} /></div>}
+                  <NewsLink item={n} lang={lang} />
                 </div>
               </div>
             ))}
